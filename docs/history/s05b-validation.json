@@ -1,0 +1,98 @@
+{
+  "phase": "S05B",
+  "status": "application pair consolidation complete; live acceptance pending",
+  "migrated_this_phase": 10,
+  "total_migrated": 25,
+  "remaining_application_pairs": 0,
+  "config_pair_retained": true,
+  "frontend_tests": {
+    "passed": 305,
+    "failed": 0
+  },
+  "strict_scoped_typecheck": "PASS (25 modules; TypeScript 5.8.3)",
+  "source_acceptance": {
+    "schema": "eshop-n15-readiness-v1",
+    "stage": "source",
+    "checks": [
+      {
+        "check": "Next.js dependency-free regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy frontend regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy PHP regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "FastAPI focused regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Original-source and route audit",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Nginx candidate and rollback grammar",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "N15 acceptance runner unit tests",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0,
+    "automated_checks_passed": true,
+    "production_decision": "NO_GO",
+    "not_automated": [
+      "Disposable PostgreSQL business-write E2E",
+      "Cross-account and concurrency checks",
+      "Browser accessibility and SmartStock visual parity",
+      "Actual rollback rehearsal",
+      "HTTPS, backups, secrets, SMTP and monitoring review",
+      "Human release approval"
+    ],
+    "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+  },
+  "full_typecheck": "BLOCKED: TS2688 missing Node type definitions",
+  "lint": "NOT RUN; explicit WireValue any aliases may require narrowing",
+  "production_build": "NOT RUN; missing reviewed lockfile and dependencies",
+  "browser_acceptance": "NOT RUN",
+  "files_before": 552,
+  "files_after": 543,
+  "removed": 20,
+  "added": 11,
+  "modified": 61,
+  "unchanged": 471,
+  "backend_database_legacy_unchanged": true,
+  "migrated_modules": [
+    "frontend-next/src/lib/assistant/assistant-core.ts",
+    "frontend-next/src/lib/auth/session-core.ts",
+    "frontend-next/src/lib/catalog/catalog-core.ts",
+    "frontend-next/src/lib/checkout/checkout-core.ts",
+    "frontend-next/src/lib/manager/catalog-admin-core.ts",
+    "frontend-next/src/lib/manager/catalog-media-core.ts",
+    "frontend-next/src/lib/manager/inventory-core.ts",
+    "frontend-next/src/lib/manager/manager-session.ts",
+    "frontend-next/src/lib/manager/order-delivery-core.ts",
+    "frontend-next/src/lib/orders/orders-core.ts"
+  ]
+}

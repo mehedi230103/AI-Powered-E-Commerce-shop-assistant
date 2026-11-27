@@ -1,0 +1,314 @@
+[
+  {
+    "legacy": "index.html#/",
+    "next": "/",
+    "part": "N04",
+    "domain": "customer",
+    "status": "n04_catalog_integrated",
+    "api": [
+      "GET /categories",
+      "GET /products"
+    ],
+    "data_status": "catalog_api_integrated",
+    "ui_milestone": "N04"
+  },
+  {
+    "legacy": "index.html#/products",
+    "next": "/products",
+    "part": "N04",
+    "domain": "customer",
+    "status": "n04_catalog_integrated",
+    "api": [
+      "GET /categories",
+      "GET /products"
+    ],
+    "data_status": "catalog_api_integrated",
+    "ui_milestone": "N04"
+  },
+  {
+    "legacy": "index.html#/products/{slug}",
+    "next": "/products/[slug]",
+    "part": "N04",
+    "domain": "customer",
+    "status": "n04_catalog_integrated",
+    "api": [
+      "GET /products/{slug}"
+    ],
+    "data_status": "catalog_api_integrated",
+    "ui_milestone": "N04"
+  },
+  {
+    "legacy": "index.html#/cart",
+    "next": "/cart",
+    "part": "N05",
+    "domain": "customer",
+    "status": "n05_cart_quote_integrated",
+    "api": [
+      "GET /customers/me/cart",
+      "GET /customers/me/cart/quote",
+      "PUT /customers/me/cart/items/{variant_id}",
+      "DELETE /customers/me/cart/items/{variant_id}",
+      "DELETE /customers/me/cart/items"
+    ],
+    "data_status": "cart_api_integrated",
+    "ui_milestone": "N05 source complete, runtime pending"
+  },
+  {
+    "legacy": "index.html#/login",
+    "next": "/login",
+    "part": "N03",
+    "domain": "customer",
+    "status": "n03_auth_integrated",
+    "api": [
+      "POST /auth/customer/login",
+      "POST /auth/refresh",
+      "GET /auth/me",
+      "POST /auth/logout"
+    ],
+    "data_status": "auth_api_integrated",
+    "ui_milestone": "N03"
+  },
+  {
+    "legacy": "index.html#/register",
+    "next": "/register",
+    "part": "N03",
+    "domain": "customer",
+    "status": "n03_auth_integrated",
+    "api": [
+      "POST /auth/customer/register"
+    ],
+    "data_status": "auth_api_integrated",
+    "ui_milestone": "N03"
+  },
+  {
+    "legacy": "index.html#/verify-email",
+    "next": "/verify-email",
+    "part": "N03",
+    "domain": "customer",
+    "status": "n03_auth_integrated",
+    "api": [
+      "POST /auth/email/verify"
+    ],
+    "data_status": "auth_api_integrated",
+    "ui_milestone": "N03"
+  },
+  {
+    "legacy": "verify-email/index.html",
+    "next": "/verify-email",
+    "part": "N03",
+    "domain": "customer",
+    "status": "n03_auth_integrated",
+    "api": [
+      "POST /auth/email/verify"
+    ],
+    "data_status": "auth_api_integrated",
+    "ui_milestone": "N03"
+  },
+  {
+    "legacy": "index.html#/addresses",
+    "next": "/addresses",
+    "part": "N06",
+    "domain": "customer",
+    "status": "n06_addresses_serviceability_integrated",
+    "api": [
+      "GET/POST /customers/me/addresses",
+      "GET/PATCH/DELETE /customers/me/addresses/{address_id}",
+      "PUT /customers/me/addresses/{address_id}/default",
+      "POST /customers/me/addresses/serviceability",
+      "GET /customers/me/addresses/{address_id}/serviceability"
+    ],
+    "data_status": "addresses_api_integrated",
+    "ui_milestone": "N06 source complete, runtime pending"
+  },
+  {
+    "legacy": "index.html#/checkout",
+    "next": "/checkout",
+    "part": "N06",
+    "domain": "customer",
+    "status": "n06_delivery_cod_integrated",
+    "api": [
+      "GET /customers/me/cart/quote",
+      "GET /customers/me/addresses",
+      "GET /customers/me/cart/delivery-quote?address_id={address_id}",
+      "POST /customers/me/checkout (Idempotency-Key)",
+      "GET /customers/me/orders (uncertainty reconciliation)"
+    ],
+    "data_status": "delivery_checkout_api_integrated",
+    "ui_milestone": "N06 source complete, runtime pending"
+  },
+  {
+    "legacy": "index.html#/orders",
+    "next": "/orders",
+    "part": "N07",
+    "domain": "customer",
+    "status": "n07_orders_tracking_integrated",
+    "api": [
+      "GET /customers/me/orders"
+    ],
+    "data_status": "orders_api_integrated",
+    "ui_milestone": "N07 source complete, runtime pending"
+  },
+  {
+    "legacy": "index.html#/orders/{id}",
+    "next": "/orders/[id]",
+    "part": "N07",
+    "domain": "customer",
+    "status": "n07_orders_tracking_integrated",
+    "api": [
+      "GET /customers/me/orders/{id}",
+      "GET /customers/me/orders/{id}/tracking",
+      "POST /customers/me/orders/{id}/cancel"
+    ],
+    "data_status": "orders_api_integrated",
+    "ui_milestone": "N07 source complete, runtime pending"
+  },
+  {
+    "legacy": "index.html#/assistant",
+    "next": "/assistant",
+    "part": "N08",
+    "domain": "customer",
+    "status": "n08_assistant_api_integrated",
+    "api": [
+      "GET /customers/me/assistant/conversations",
+      "POST /customers/me/assistant/message",
+      "GET/DELETE /customers/me/assistant/conversations/{id}"
+    ],
+    "data_status": "assistant_api_integrated",
+    "ui_milestone": "N08 source complete, runtime pending"
+  },
+  {
+    "legacy": "manager.html#/ (guest)",
+    "next": "/manager/login",
+    "part": "N09",
+    "domain": "manager",
+    "status": "n09_manager_auth_integrated",
+    "api": [
+      "POST /auth/staff/login",
+      "POST /auth/refresh",
+      "GET /auth/me",
+      "GET /auth/me/permissions",
+      "POST /auth/logout"
+    ],
+    "data_status": "staff_auth_api_integrated",
+    "ui_milestone": "N09 source complete, runtime pending"
+  },
+  {
+    "legacy": "manager.html#/",
+    "next": "/manager",
+    "part": "N09",
+    "domain": "manager",
+    "status": "n09_manager_dashboard_integrated",
+    "api": [
+      "GET /auth/me/permissions",
+      "GET /admin/catalog/products",
+      "GET /admin/catalog/categories",
+      "GET /admin/orders",
+      "GET /admin/inventory/alerts"
+    ],
+    "data_status": "manager_dashboard_api_integrated",
+    "ui_milestone": "N09 source complete, runtime pending"
+  },
+  {
+    "legacy": "manager.html#/categories",
+    "next": "/manager/categories",
+    "part": "N10",
+    "domain": "manager",
+    "status": "n10_catalog_admin_integrated",
+    "api": [
+      "GET/POST/PATCH /admin/catalog/categories"
+    ],
+    "data_status": "admin_catalog_api_integrated",
+    "ui_milestone": "N10 source complete, runtime pending"
+  },
+  {
+    "legacy": "manager.html#/products",
+    "next": "/manager/products",
+    "part": "N10",
+    "domain": "manager",
+    "status": "n10_catalog_admin_integrated",
+    "api": [
+      "GET/POST/PATCH /admin/catalog/products"
+    ],
+    "data_status": "admin_catalog_api_integrated",
+    "ui_milestone": "N10 source complete, runtime pending"
+  },
+  {
+    "legacy": "manager.html#/products/{id}",
+    "next": "/manager/products/[id]",
+    "part": "N11",
+    "domain": "manager",
+    "status": "n11_catalog_variant_image_admin_integrated",
+    "api": [
+      "GET/PATCH /admin/catalog/products/{id}",
+      "PATCH /admin/catalog/products/{id}/availability",
+      "GET/POST /admin/catalog/products/{id}/variants",
+      "GET/PATCH /admin/catalog/products/{id}/variants/{variant_id}",
+      "GET/POST /admin/catalog/products/{id}/images",
+      "PATCH/DELETE /admin/catalog/products/{id}/images/{image_id}",
+      "GET /admin/catalog/products/{id}/images/{image_id}/content (authenticated)"
+    ],
+    "data_status": "admin_product_variants_images_api_integrated",
+    "ui_milestone": "N11 source complete, runtime pending"
+  },
+  {
+    "legacy": "manager.html#/inventory",
+    "next": "/manager/inventory",
+    "part": "N12",
+    "domain": "manager",
+    "status": "n12_inventory_admin_integrated",
+    "api": [
+      "GET /admin/inventory/variants/{variant_id}/availability",
+      "GET /admin/inventory/variants/{variant_id}/batches",
+      "GET /admin/inventory/batches/{batch_id}",
+      "GET /admin/inventory/alerts",
+      "GET /admin/inventory/movements",
+      "GET /admin/inventory/reconciliation",
+      "POST /admin/inventory/variants/{variant_id}/batches",
+      "POST /admin/inventory/batches/{batch_id}/adjustments",
+      "PATCH /admin/inventory/batches/{batch_id}/status"
+    ],
+    "data_status": "inventory_api_contract_connected_runtime_unverified",
+    "ui_milestone": "N12"
+  },
+  {
+    "legacy": "manager.html#/orders",
+    "next": "/manager/orders",
+    "part": "N13",
+    "domain": "manager",
+    "status": "n13_source_implemented",
+    "api": [
+      "GET /admin/orders"
+    ],
+    "data_status": "api_contract_connected_runtime_unverified",
+    "ui_milestone": "N13"
+  },
+  {
+    "legacy": "manager.html#/orders/{id}",
+    "next": "/manager/orders/[id]",
+    "part": "N13",
+    "domain": "manager",
+    "status": "n13_source_implemented",
+    "api": [
+      "GET /admin/orders/{id}",
+      "PATCH /admin/orders/{id}/status",
+      "POST /admin/orders/{id}/cancel"
+    ],
+    "data_status": "api_contract_connected_runtime_unverified",
+    "ui_milestone": "N13"
+  },
+  {
+    "legacy": "manager.html#/delivery",
+    "next": "/manager/delivery",
+    "part": "N13",
+    "domain": "manager",
+    "status": "n13_source_implemented",
+    "api": [
+      "GET /admin/delivery/orders",
+      "PATCH /admin/delivery/orders/{order_id}/status",
+      "GET /admin/delivery/zones",
+      "PATCH /admin/delivery/zones/{zone_id}"
+    ],
+    "data_status": "api_contract_connected_runtime_unverified",
+    "ui_milestone": "N13"
+  }
+]

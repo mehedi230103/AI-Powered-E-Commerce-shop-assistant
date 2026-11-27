@@ -1,0 +1,15 @@
+# Shared API/Next Docker build context: exclude generated files and all private credentials.
+.git
+**/.git
+**/node_modules
+**/.next
+**/.env*
+**/__pycache__
+**/.pytest_cache
+**/.venv
+**/*.pyc
+**/*.tsbuildinfo
+backend/media-store
+vendor
+reports
+n14_workspace

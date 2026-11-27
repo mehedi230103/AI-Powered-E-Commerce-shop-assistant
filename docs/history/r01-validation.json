@@ -1,0 +1,84 @@
+{
+  "phase": "R01",
+  "baseline": "S10",
+  "frontend_tests": {
+    "passed": 309,
+    "failed": 0,
+    "new": 4
+  },
+  "scoped_strict_typescript": "PASS",
+  "source_gates": {
+    "schema": "eshop-n15-readiness-v1",
+    "stage": "source",
+    "checks": [
+      {
+        "check": "Next.js dependency-free regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy frontend regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy PHP regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "FastAPI focused regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Original-source and route audit",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Nginx candidate and rollback grammar",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "N15 acceptance runner unit tests",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0,
+    "automated_checks_passed": true,
+    "production_decision": "NO_GO",
+    "not_automated": [
+      "Disposable PostgreSQL business-write E2E",
+      "Cross-account and concurrency checks",
+      "Browser accessibility and SmartStock visual parity",
+      "Actual rollback rehearsal",
+      "HTTPS, backups, secrets, SMTP and monitoring review",
+      "Human release approval"
+    ],
+    "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+  },
+  "changed_application_files": 4,
+  "new_application_files": 1,
+  "explicit_any_aliases_removed": 3,
+  "application_lines_before": 632,
+  "application_lines_after": 636,
+  "intentional_behavior_change": "Reject non-string assistant currencies including arrays. Existing domain-specific monetary limits retained.",
+  "not_verified": [
+    "Full Next.js build and lint",
+    "Live PostgreSQL and browser acceptance",
+    "Complete backend regression rerun (backend unchanged)"
+  ],
+  "release": "NO_GO"
+}

@@ -1,0 +1,102 @@
+{
+  "phase": "S05A",
+  "status": "partial S05; S05B pending",
+  "migrated_pairs": 15,
+  "remaining_application_pairs": 10,
+  "config_pair_retained": true,
+  "node_minimum": "22.13.0",
+  "frontend_tests": {
+    "passed": 303,
+    "failed": 0
+  },
+  "strict_scoped_typecheck": "PASS (TypeScript 5.8.3)",
+  "source_acceptance": {
+    "schema": "eshop-n15-readiness-v1",
+    "stage": "source",
+    "checks": [
+      {
+        "check": "Next.js dependency-free regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy frontend regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy PHP regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "FastAPI focused regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Original-source and route audit",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Nginx candidate and rollback grammar",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "N15 acceptance runner unit tests",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0,
+    "automated_checks_passed": true,
+    "production_decision": "NO_GO",
+    "not_automated": [
+      "Disposable PostgreSQL business-write E2E",
+      "Cross-account and concurrency checks",
+      "Browser accessibility and SmartStock visual parity",
+      "Actual rollback rehearsal",
+      "HTTPS, backups, secrets, SMTP and monitoring review",
+      "Human release approval"
+    ],
+    "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+  },
+  "full_typecheck": "BLOCKED: TS2688 missing Node type definitions",
+  "production_build": "NOT RUN; missing reviewed lockfile and dependencies",
+  "browser_acceptance": "NOT RUN",
+  "files_before": 564,
+  "files_after": 552,
+  "removed": 30,
+  "new": 18,
+  "modified": 55,
+  "unchanged": 479,
+  "backend_database_legacy_unchanged": true,
+  "migrated_modules": [
+    "Product-Ordering-System-main/frontend-next/src/lib/route-query.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/orders/order-presentation.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/auth/purchase-intent.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/auth/safe-return.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/cart/cart-core.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/cart/quantity-presentation.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/assistant/assistant-workspace.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/shared/resource-state.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/checkout/quote-presentation.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/checkout/attempt-core.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/manager/manager-core.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/manager/delivery-ui-core.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/manager/order-ui-core.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/manager/manager-ui-core.ts",
+    "Product-Ordering-System-main/frontend-next/src/lib/manager/manager-dashboard-core.ts"
+  ]
+}

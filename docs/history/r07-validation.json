@@ -1,0 +1,146 @@
+{
+  "phase": "R07",
+  "baseline": "R06",
+  "affected_files": {
+    "frontend-next/src/components/customer/addresses-panel.tsx": {
+      "lines_before": 182,
+      "lines_after": 179,
+      "bytes_before": 13413,
+      "bytes_after": 12972
+    },
+    "frontend-next/src/components/customer/assistant-panel.tsx": {
+      "lines_before": 267,
+      "lines_after": 275,
+      "bytes_before": 23458,
+      "bytes_after": 23362
+    },
+    "frontend-next/src/components/customer/cart-panel.tsx": {
+      "lines_before": 259,
+      "lines_after": 256,
+      "bytes_before": 18710,
+      "bytes_after": 18545
+    },
+    "frontend-next/src/components/customer/checkout-panel.tsx": {
+      "lines_before": 318,
+      "lines_after": 326,
+      "bytes_before": 27944,
+      "bytes_after": 28079
+    },
+    "frontend-next/src/components/manager/inventory-panel.tsx": {
+      "lines_before": 352,
+      "lines_after": 365,
+      "bytes_before": 36316,
+      "bytes_after": 36656
+    },
+    "frontend-next/src/components/manager/manager-delivery-panel.tsx": {
+      "lines_before": 182,
+      "lines_after": 188,
+      "bytes_before": 20045,
+      "bytes_after": 20269
+    },
+    "frontend-next/src/components/manager/manager-order-detail.tsx": {
+      "lines_before": 168,
+      "lines_after": 169,
+      "bytes_before": 16306,
+      "bytes_after": 16311
+    }
+  },
+  "affected_application_physical_lines_before": 1728,
+  "affected_application_physical_lines_after": 1758,
+  "net_application_line_reduction": -30,
+  "affected_application_bytes_before": 156192,
+  "affected_application_bytes_after": 156194,
+  "frontend_tests_passed": 341,
+  "frontend_tests_failed": 0,
+  "new_source_regression_checks": 6,
+  "source_gates_passed": 7,
+  "source_gate_evidence": {
+    "schema": "eshop-n15-readiness-v1",
+    "stage": "source",
+    "checks": [
+      {
+        "check": "Next.js dependency-free regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy frontend regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy PHP regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "FastAPI focused regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Original-source and route audit",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Nginx candidate and rollback grammar",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "N15 acceptance runner unit tests",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0,
+    "automated_checks_passed": true,
+    "production_decision": "NO_GO",
+    "not_automated": [
+      "Disposable PostgreSQL business-write E2E",
+      "Cross-account and concurrency checks",
+      "Browser accessibility and SmartStock visual parity",
+      "Actual rollback rehearsal",
+      "HTTPS, backups, secrets, SMTP and monitoring review",
+      "Human release approval"
+    ],
+    "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+  },
+  "typescript_source_files_syntax_checked": 126,
+  "scoped_strict_typescript_passed": true,
+  "full_typescript_check": "BLOCKED: TS2688 Cannot find type definition file for node",
+  "modified_existing_files": [
+    "docs/CHANGELOG.md",
+    "docs/ROADMAP.md",
+    "frontend-next/src/components/customer/addresses-panel.tsx",
+    "frontend-next/src/components/customer/assistant-panel.tsx",
+    "frontend-next/src/components/customer/cart-panel.tsx",
+    "frontend-next/src/components/customer/checkout-panel.tsx",
+    "frontend-next/src/components/manager/inventory-panel.tsx",
+    "frontend-next/src/components/manager/manager-delivery-panel.tsx",
+    "frontend-next/src/components/manager/manager-order-detail.tsx"
+  ],
+  "new_files": [
+    "frontend-next/tests/complex-panels.test.mjs",
+    "docs/r07-validation.json"
+  ],
+  "unchanged_existing_files": 564,
+  "total_files": 575,
+  "limitations": [
+    "Source assertions and existing dependency-free tests do not execute React interaction flows.",
+    "Inventory reports still use the existing coupled request lifecycle; full independent report refresh is deferred.",
+    "Complete backend suite not rerun; backend unchanged; focused backend regression passed.",
+    "Full build, lint, live PostgreSQL and browser acceptance remain unverified."
+  ],
+  "production_decision": "NO_GO"
+}

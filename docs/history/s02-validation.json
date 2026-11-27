@@ -1,0 +1,85 @@
+{
+  "baseline_files": 872,
+  "active_files": 564,
+  "archived_original_files": 327,
+  "removed_from_active": 321,
+  "modified_original_files": [
+    "README.md",
+    "backend/README.md",
+    "backend/alembic/README.md",
+    "database/postgresql/README.md",
+    "deploy/mvp/README.md",
+    "frontend-next/README.md"
+  ],
+  "unchanged_original_files": 545,
+  "new_files": 13,
+  "baseline_markdown_files": 246,
+  "active_markdown_files": 27,
+  "canonical_documents": 10,
+  "broken_relative_markdown_links": [],
+  "all_original_changes_preserved_in_archive": true,
+  "corrupt_archive_rejected": true,
+  "n15_source": {
+    "schema": "eshop-n15-readiness-v1",
+    "stage": "source",
+    "checks": [
+      {
+        "check": "Next.js dependency-free regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy frontend regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy PHP regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "FastAPI focused regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Original-source and route audit",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Nginx candidate and rollback grammar",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "N15 acceptance runner unit tests",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0,
+    "automated_checks_passed": true,
+    "production_decision": "NO_GO",
+    "not_automated": [
+      "Disposable PostgreSQL business-write E2E",
+      "Cross-account and concurrency checks",
+      "Browser accessibility and SmartStock visual parity",
+      "Actual rollback rehearsal",
+      "HTTPS, backups, secrets, SMTP and monitoring review",
+      "Human release approval"
+    ],
+    "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+  },
+  "production_decision": "NO_GO"
+}

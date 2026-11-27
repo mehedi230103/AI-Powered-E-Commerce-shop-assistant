@@ -1,0 +1,35 @@
+{
+  "phase": "R06",
+  "baseline": "R05",
+  "affected_application_physical_lines_before": 362,
+  "affected_application_physical_lines_after": 286,
+  "net_application_line_reduction": 76,
+  "remaining_explicit_wire_any_aliases": 0,
+  "frontend_tests_passed": 335,
+  "frontend_tests_failed": 0,
+  "new_regression_tests": 12,
+  "scoped_strict_typescript_passed": true,
+  "source_gates_passed": 7,
+  "modified_existing_files": [
+    "docs/CHANGELOG.md",
+    "docs/ROADMAP.md",
+    "frontend-next/src/lib/auth/session-core.ts",
+    "frontend-next/src/lib/manager/manager-session.ts",
+    "frontend-next/tests/auth-contract.test.mjs",
+    "frontend-next/tests/manager-inventory-contract.test.mjs"
+  ],
+  "new_files": [
+    "frontend-next/src/lib/auth/session-transport.ts",
+    "frontend-next/tests/session-transport.test.mjs",
+    "docs/r06-validation.json"
+  ],
+  "unchanged_existing_files": 564,
+  "total_files": 573,
+  "limitations": [
+    "Mock HTTP tests do not verify shared HttpOnly cookie ordering across tabs or concurrent server login/logout requests.",
+    "Full frontend semantic checking, lint, build, live database and browser acceptance not run.",
+    "Full backend suite not rerun; backend unchanged.",
+    "Local identity loss now invalidates pending requests; malformed identities fail closed."
+  ],
+  "production_decision": "NO_GO"
+}

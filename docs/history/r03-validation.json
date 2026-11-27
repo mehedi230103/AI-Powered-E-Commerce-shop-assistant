@@ -1,0 +1,91 @@
+{
+  "phase": "R03",
+  "baseline": "R02",
+  "scope": "Five manager catalog components; ordinary writes and variant/image reads",
+  "frontend_tests": {
+    "passed": 321,
+    "failed": 0,
+    "new": 5
+  },
+  "source_gates": {
+    "schema": "eshop-n15-readiness-v1",
+    "stage": "source",
+    "checks": [
+      {
+        "check": "Next.js dependency-free regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy frontend regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy PHP regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "FastAPI focused regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Original-source and route audit",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Nginx candidate and rollback grammar",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "N15 acceptance runner unit tests",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0,
+    "automated_checks_passed": true,
+    "production_decision": "NO_GO",
+    "not_automated": [
+      "Disposable PostgreSQL business-write E2E",
+      "Cross-account and concurrency checks",
+      "Browser accessibility and SmartStock visual parity",
+      "Actual rollback rehearsal",
+      "HTTPS, backups, secrets, SMTP and monitoring review",
+      "Human release approval"
+    ],
+    "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+  },
+  "scoped_strict_typescript": "PASS (25 existing migrated modules plus mutation gate)",
+  "typescript_syntax": {
+    "files": 125,
+    "errors": 0
+  },
+  "affected_application_physical_lines_before": 478,
+  "affected_application_physical_lines_after": 533,
+  "write_handlers": 9,
+  "distinct_operations": 11,
+  "resource_hook_screens_before": 4,
+  "resource_hook_screens_after": 6,
+  "specialized_transaction_controllers": "unchanged",
+  "full_typescript": "BLOCKED: missing node type definitions (TS2688)",
+  "not_verified": [
+    "React runtime or browser behavior",
+    "Full Next.js typecheck, lint, production build",
+    "Live database integration"
+  ],
+  "release": "NO_GO"
+}

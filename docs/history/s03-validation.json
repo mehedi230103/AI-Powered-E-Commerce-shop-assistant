@@ -1,0 +1,146 @@
+{
+  "old_stylesheets": 16,
+  "new_stylesheets": 6,
+  "old_lines": 5137,
+  "new_lines": 5197,
+  "old_bytes": 276384,
+  "new_bytes": 282408,
+  "token_replacements": 266,
+  "palette_tokens": 16,
+  "merged_adjacent_rules": 7,
+  "merge_details": [
+    [
+      "ui-manager.css",
+      ".ss-manager-compact .ss-manager-sidebar-note",
+      ".ss-manager-compact .ss-manager-sidebar-profile"
+    ],
+    [
+      "ui-manager.css",
+      ".ss-manager-order-bullet",
+      ".ss-manager-alert-extra"
+    ],
+    [
+      "ui-inventory.css",
+      ".ss-inv-lookup,.ss-inv-panel-body",
+      ".ss-inv-panel-head"
+    ],
+    [
+      "ui-checkout.css",
+      ".ss-storefront .ss-flow-eyebrow",
+      ".ss-storefront .ss-cart-live-indicator"
+    ],
+    [
+      "ui-checkout.css",
+      ".ss-storefront .ss-cart-summary,.ss-storefront .ss-checkout-summary",
+      ".ss-storefront .ss-checkout-card"
+    ],
+    [
+      "ui-account.css",
+      ".ss-storefront .ss-account-heading p",
+      ".ss-storefront .ss-account-primary,.ss-storefront .ss-account-secondary,.ss-storefront .ss-address-field>span,.ss-storefront .ss-address-field input,.ss-storefront .ss-address-field textarea"
+    ],
+    [
+      "ui-account.css",
+      ".ss-storefront .ss-address-side",
+      ".ss-storefront .ss-address-card-grid"
+    ]
+  ],
+  "token_usage": {
+    "surface": 113,
+    "brand": 4,
+    "danger": 8,
+    "manager-action": 9,
+    "manager-ink": 2,
+    "storefront-border": 11,
+    "border": 17,
+    "border-strong": 6,
+    "text-muted": 33,
+    "canvas": 4,
+    "text-subtle": 4,
+    "storefront-action": 2,
+    "catalog-action": 16,
+    "customer-action": 22,
+    "customer-ink": 12,
+    "customer-action-hover": 3
+  },
+  "parser_equivalent_sections": 16,
+  "source_acceptance": {
+    "schema": "eshop-n15-readiness-v1",
+    "stage": "source",
+    "checks": [
+      {
+        "check": "Next.js dependency-free regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy frontend regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy PHP regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "FastAPI focused regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Original-source and route audit",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Nginx candidate and rollback grammar",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "N15 acceptance runner unit tests",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0,
+    "automated_checks_passed": true,
+    "production_decision": "NO_GO",
+    "not_automated": [
+      "Disposable PostgreSQL business-write E2E",
+      "Cross-account and concurrency checks",
+      "Browser accessibility and SmartStock visual parity",
+      "Actual rollback rehearsal",
+      "HTTPS, backups, secrets, SMTP and monitoring review",
+      "Human release approval"
+    ],
+    "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+  },
+  "node_tests": {
+    "passed": 295,
+    "failed": 0
+  },
+  "limitations": [
+    "Static equivalence is not computed-style or visual verification.",
+    "No unused legacy selectors removed; Bootstrap and font dependencies retained.",
+    "Production build, semantic typecheck, lint, live browser, live PostgreSQL and rollback rehearsal outstanding."
+  ],
+  "archive_comparison": {
+    "before_files": 564,
+    "after_files": 557,
+    "added": 9,
+    "removed": 16,
+    "modified": 22,
+    "unchanged": 526
+  }
+}

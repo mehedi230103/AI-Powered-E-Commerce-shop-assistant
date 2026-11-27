@@ -1,0 +1,227 @@
+{
+  "phase": "S07",
+  "baseline": "S06",
+  "frontend_test_renames": {
+    "n02-layout-routing.test.mjs": "layout-routing.test.mjs",
+    "n03-auth-contract.test.mjs": "auth-contract.test.mjs",
+    "n04-catalog-contract.test.mjs": "catalog-contract.test.mjs",
+    "n05-cart-contract.test.mjs": "cart-contract.test.mjs",
+    "n06-address-checkout-contract.test.mjs": "address-checkout-contract.test.mjs",
+    "n07-orders-contract.test.mjs": "orders-contract.test.mjs",
+    "n08-assistant-contract.test.mjs": "assistant-contract.test.mjs",
+    "n09-manager-contract.test.mjs": "manager-contract.test.mjs",
+    "n10-manager-catalog-contract.test.mjs": "manager-catalog-contract.test.mjs",
+    "n11-manager-variants-media-contract.test.mjs": "manager-variants-media-contract.test.mjs",
+    "n12-manager-inventory-contract.test.mjs": "manager-inventory-contract.test.mjs",
+    "n13-manager-orders-delivery-contract.test.mjs": "manager-orders-delivery-contract.test.mjs",
+    "n14-cutover-contract.test.mjs": "cutover-contract.test.mjs",
+    "s03-design-system.test.mjs": "design-system.test.mjs",
+    "s04-shared-frontend.test.mjs": "shared-frontend.test.mjs",
+    "s05-native-typescript.test.mjs": "native-typescript.test.mjs",
+    "ui01-auth-design.test.mjs": "auth-design.test.mjs",
+    "ui02-manager-workspace.test.mjs": "manager-workspace.test.mjs",
+    "ui03-categories-tables.test.mjs": "categories-tables.test.mjs",
+    "ui04-products-media.test.mjs": "products-media.test.mjs",
+    "ui05-inventory-workspace.test.mjs": "inventory-workspace.test.mjs",
+    "ui06-manager-orders.test.mjs": "manager-orders.test.mjs",
+    "ui07-delivery-workspace.test.mjs": "delivery-workspace.test.mjs",
+    "ui08-storefront-home.test.mjs": "storefront-home.test.mjs",
+    "ui09-customer-catalog.test.mjs": "customer-catalog.test.mjs",
+    "ui10-cart-checkout.test.mjs": "cart-checkout.test.mjs",
+    "ui11-customer-account.test.mjs": "customer-account.test.mjs",
+    "ui12-customer-orders.test.mjs": "customer-orders.test.mjs",
+    "ui13-assistant-workspace.test.mjs": "assistant-workspace.test.mjs",
+    "ui14-purchase-refinement.test.mjs": "purchase-refinement.test.mjs"
+  },
+  "renamed_contents_identical": true,
+  "frontend_tests": {
+    "passed": 305,
+    "failed": 0,
+    "skipped": 0
+  },
+  "acceptance_runner_tests": {
+    "passed": 23
+  },
+  "backend_test_collection": {
+    "non_integration": 1404,
+    "integration": 16,
+    "total": 1420
+  },
+  "static_orm_ddl": "PASS",
+  "protected_paths_byte_identical": 318,
+  "reports": {
+    "source": {
+      "schema": "eshop-n15-readiness-v1",
+      "stage": "source",
+      "checks": [
+        {
+          "check": "Next.js dependency-free regression",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "Legacy frontend regression",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "Legacy PHP regression",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "FastAPI focused regression",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "Original-source and route audit",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "Nginx candidate and rollback grammar",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "N15 acceptance runner unit tests",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        }
+      ],
+      "passed": 7,
+      "failed": 0,
+      "blocked": 0,
+      "automated_checks_passed": true,
+      "production_decision": "NO_GO",
+      "not_automated": [
+        "Disposable PostgreSQL business-write E2E",
+        "Cross-account and concurrency checks",
+        "Browser accessibility and SmartStock visual parity",
+        "Actual rollback rehearsal",
+        "HTTPS, backups, secrets, SMTP and monitoring review",
+        "Human release approval"
+      ],
+      "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+    },
+    "build": {
+      "schema": "eshop-n15-readiness-v1",
+      "stage": "build",
+      "checks": [
+        {
+          "check": "Resolved lockfile consistency",
+          "status": "BLOCKED",
+          "detail": "Missing reviewed package-lock.json. Generate online and commit it; do not fabricate one."
+        },
+        {
+          "check": "npm ci",
+          "status": "BLOCKED",
+          "detail": "Requires a reviewed lockfile and successful npm ci."
+        },
+        {
+          "check": "ESLint",
+          "status": "BLOCKED",
+          "detail": "Requires a reviewed lockfile and successful npm ci."
+        },
+        {
+          "check": "TypeScript semantic typecheck",
+          "status": "BLOCKED",
+          "detail": "Requires a reviewed lockfile and successful npm ci."
+        },
+        {
+          "check": "Next.js production build",
+          "status": "BLOCKED",
+          "detail": "Requires a reviewed lockfile and successful npm ci."
+        }
+      ],
+      "passed": 0,
+      "failed": 0,
+      "blocked": 5,
+      "automated_checks_passed": false,
+      "production_decision": "NO_GO",
+      "not_automated": [
+        "Disposable PostgreSQL business-write E2E",
+        "Cross-account and concurrency checks",
+        "Browser accessibility and SmartStock visual parity",
+        "Actual rollback rehearsal",
+        "HTTPS, backups, secrets, SMTP and monitoring review",
+        "Human release approval"
+      ],
+      "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+    },
+    "integration": {
+      "schema": "eshop-n15-readiness-v1",
+      "stage": "integration",
+      "checks": [
+        {
+          "check": "PostgreSQL integration",
+          "status": "BLOCKED",
+          "detail": "Requires explicit confirmation and a disposable PostgreSQL test-named database URL without query options."
+        }
+      ],
+      "passed": 0,
+      "failed": 0,
+      "blocked": 1,
+      "automated_checks_passed": false,
+      "production_decision": "NO_GO",
+      "not_automated": [
+        "Disposable PostgreSQL business-write E2E",
+        "Cross-account and concurrency checks",
+        "Browser accessibility and SmartStock visual parity",
+        "Actual rollback rehearsal",
+        "HTTPS, backups, secrets, SMTP and monitoring review",
+        "Human release approval"
+      ],
+      "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+    },
+    "stack": {
+      "schema": "eshop-n15-readiness-v1",
+      "stage": "stack",
+      "checks": [
+        {
+          "check": "Docker Compose config",
+          "status": "BLOCKED",
+          "detail": "Missing private deploy/mvp/.env; do not use .env.example for deployment."
+        },
+        {
+          "check": "Read-only gateway smoke",
+          "status": "BLOCKED",
+          "detail": "No configured disposable stack available."
+        }
+      ],
+      "passed": 0,
+      "failed": 0,
+      "blocked": 2,
+      "automated_checks_passed": false,
+      "production_decision": "NO_GO",
+      "not_automated": [
+        "Disposable PostgreSQL business-write E2E",
+        "Cross-account and concurrency checks",
+        "Browser accessibility and SmartStock visual parity",
+        "Actual rollback rehearsal",
+        "HTTPS, backups, secrets, SMTP and monitoring review",
+        "Human release approval"
+      ],
+      "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+    },
+    "backend": {
+      "stage": "backend",
+      "status": "INCOMPLETE",
+      "detail": "Full post-refactor non-integration suite did not finish within this execution; static ORM/DDL separately passed."
+    }
+  },
+  "limitations": [
+    "No npm lockfile or full frontend build; no live PostgreSQL or browser testing.",
+    "PowerShell and GitHub Actions workflows were not executed in this environment.",
+    "Backend phase filenames and test assertions retained; no tests removed for speculative deduplication."
+  ],
+  "production_decision": "NO_GO"
+}

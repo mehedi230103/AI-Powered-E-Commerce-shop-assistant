@@ -1,0 +1,117 @@
+{
+  "phase": "R09",
+  "baseline": "R08",
+  "affected_source": [
+    {
+      "path": "frontend-next/src/components/customer/checkout-panel.tsx",
+      "before": 326,
+      "after": 326
+    },
+    {
+      "path": "frontend-next/src/lib/checkout/quote-presentation.ts",
+      "before": 11,
+      "after": 27
+    },
+    {
+      "path": "frontend-next/src/lib/checkout/attempt-core.ts",
+      "before": 39,
+      "after": 45
+    }
+  ],
+  "application_line_delta": 22,
+  "combined_application_lines_before": 28312,
+  "combined_application_lines_after": 28334,
+  "frontend_application_lines_after": 9839,
+  "changed_existing_files": [
+    "docs/CHANGELOG.md",
+    "docs/ROADMAP.md",
+    "frontend-next/src/components/customer/checkout-panel.tsx",
+    "frontend-next/src/lib/checkout/attempt-core.ts",
+    "frontend-next/src/lib/checkout/quote-presentation.ts",
+    "frontend-next/tests/address-checkout-contract.test.mjs",
+    "frontend-next/tests/cart-checkout.test.mjs",
+    "frontend-next/tests/purchase-refinement.test.mjs",
+    "frontend-next/tests/tier1-quick-wins.test.mjs",
+    "frontend-next/tests/complex-panels.test.mjs"
+  ],
+  "new_files": [
+    "frontend-next/tests/checkout-controller.test.mjs",
+    "docs/r09-validation.json"
+  ],
+  "deleted_files": [],
+  "unchanged_existing_files": 567,
+  "frontend_regression": {
+    "passed": 347,
+    "failed": 0,
+    "new_tests": 4,
+    "scope": "pure helper tests and source wiring; no React mount"
+  },
+  "scoped_strict_typecheck": "passed",
+  "typescript_syntax": "126 source files parsed before final cart-event adjustment",
+  "full_typecheck": "blocked: TS2688 missing node type definitions",
+  "source_gates": {
+    "schema": "eshop-n15-readiness-v1",
+    "stage": "source",
+    "checks": [
+      {
+        "check": "Next.js dependency-free regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy frontend regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy PHP regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "FastAPI focused regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Original-source and route audit",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Nginx candidate and rollback grammar",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "N15 acceptance runner unit tests",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0,
+    "automated_checks_passed": true,
+    "production_decision": "NO_GO",
+    "not_automated": [
+      "Disposable PostgreSQL business-write E2E",
+      "Cross-account and concurrency checks",
+      "Browser accessibility and SmartStock visual parity",
+      "Actual rollback rehearsal",
+      "HTTPS, backups, secrets, SMTP and monitoring review",
+      "Human release approval"
+    ],
+    "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+  },
+  "source_gate_timing": "before final cart-event adjustment; frontend regression and scoped strict typecheck repeated after adjustment",
+  "live_browser": "not executed",
+  "production": "NO_GO"
+}

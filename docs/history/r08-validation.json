@@ -1,0 +1,305 @@
+{
+  "phase": "R08",
+  "baseline": "R07",
+  "physical_source_lines": {
+    "backend_before": 18514,
+    "backend_after": 18495,
+    "frontend_before": 9834,
+    "frontend_after": 9817,
+    "combined_before": 28348,
+    "combined_after": 28312
+  },
+  "changed_existing_files": [
+    "backend/app/services/customer_addresses.py",
+    "backend/app/services/customer_cart.py",
+    "backend/app/services/inventory_adjustments.py",
+    "backend/app/services/inventory_reporting.py",
+    "backend/app/services/inventory_reservations.py",
+    "docs/CHANGELOG.md",
+    "docs/ROADMAP.md",
+    "frontend-next/src/components/manager/inventory-panel.tsx",
+    "frontend-next/tests/inventory-workspace.test.mjs"
+  ],
+  "new_files": [
+    "frontend-next/tests/inventory-resource-isolation.test.mjs",
+    "docs/r08-validation.json"
+  ],
+  "deleted_files": [],
+  "unchanged_existing_files": 566,
+  "frontend_regression": {
+    "passed": 343,
+    "failed": 0,
+    "new_tests": 2,
+    "scope": "dependency-free tests, including source wiring and pure resource-state tests; no React mount"
+  },
+  "backend_focused_runs": [
+    {
+      "scope": "address or serviceability, non-integration",
+      "passed": 189,
+      "deselected": 1240
+    },
+    {
+      "scope": "cart, adjustment, reservation and reporting service tests after import cleanup",
+      "passed": 123,
+      "warnings": 30
+    }
+  ],
+  "source_gates": {
+    "schema": "eshop-n15-readiness-v1",
+    "stage": "source",
+    "checks": [
+      {
+        "check": "Next.js dependency-free regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy frontend regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy PHP regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "FastAPI focused regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Original-source and route audit",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Nginx candidate and rollback grammar",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "N15 acceptance runner unit tests",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0,
+    "automated_checks_passed": true,
+    "production_decision": "NO_GO",
+    "not_automated": [
+      "Disposable PostgreSQL business-write E2E",
+      "Cross-account and concurrency checks",
+      "Browser accessibility and SmartStock visual parity",
+      "Actual rollback rehearsal",
+      "HTTPS, backups, secrets, SMTP and monitoring review",
+      "Human release approval"
+    ],
+    "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+  },
+  "source_gate_timing": "before final unused import cleanup; affected modules subsequently imported and focused tests passed",
+  "scoped_strict_typescript": "PASS",
+  "full_typescript": "\n> eshop-assistant-nextjs@0.1.0 typecheck\n> tsc --noEmit --incremental false\n\nerror TS2688: Cannot find type definition file for 'node'.\n  The file is in the program because:\n    Entry point of type library 'node' specified in compilerOptions\n",
+  "static_frontend_import_audit": {
+    "files": 126,
+    "syntax_errors": [],
+    "unresolved_local_imports": [],
+    "static_unreachable_candidates": []
+  },
+  "frontend_branch_audit": {
+    "function_count": 1464,
+    "top": [
+      {
+        "file": "components/customer/checkout-panel.tsx",
+        "name": "CheckoutPanel",
+        "line": 55,
+        "decisions_plus_one": 96
+      },
+      {
+        "file": "components/manager/inventory-panel.tsx",
+        "name": "InventoryPanel",
+        "line": 88,
+        "decisions_plus_one": 82
+      },
+      {
+        "file": "components/customer/assistant-panel.tsx",
+        "name": "AssistantPanel",
+        "line": 87,
+        "decisions_plus_one": 69
+      },
+      {
+        "file": "components/catalog/product-detail-interactive.tsx",
+        "name": "ProductDetailInteractive",
+        "line": 19,
+        "decisions_plus_one": 61
+      },
+      {
+        "file": "components/manager/manager-order-detail.tsx",
+        "name": "ManagerOrderDetailPanel",
+        "line": 23,
+        "decisions_plus_one": 48
+      },
+      {
+        "file": "components/manager/manager-delivery-panel.tsx",
+        "name": "ManagerDeliveryPanel",
+        "line": 22,
+        "decisions_plus_one": 42
+      },
+      {
+        "file": "components/manager/product-details.tsx",
+        "name": "ProductWorkspace",
+        "line": 29,
+        "decisions_plus_one": 40
+      },
+      {
+        "file": "components/customer/order-detail-panel.tsx",
+        "name": "OrderDetailPanel",
+        "line": 18,
+        "decisions_plus_one": 39
+      },
+      {
+        "file": "components/manager/category-admin.tsx",
+        "name": "CategoryAdminWorkspace",
+        "line": 27,
+        "decisions_plus_one": 38
+      },
+      {
+        "file": "lib/checkout/checkout-core.ts",
+        "name": "checkedAddressInput",
+        "line": 111,
+        "decisions_plus_one": 31
+      },
+      {
+        "file": "components/manager/manager-shell.tsx",
+        "name": "ManagerShell",
+        "line": 12,
+        "decisions_plus_one": 30
+      },
+      {
+        "file": "app/(customer)/products/page.tsx",
+        "name": "Products",
+        "line": 16,
+        "decisions_plus_one": 29
+      }
+    ],
+    "unused_candidates": []
+  },
+  "backend_branch_audit_before_unused_import_cleanup": {
+    "files": 145,
+    "function_count": 757,
+    "top": [
+      {
+        "file": "backend/app/core/config.py",
+        "line": 140,
+        "name": "validate_runtime_safety",
+        "decisions_plus_one": 47
+      },
+      {
+        "file": "backend/app/services/customer_assistant.py",
+        "line": 358,
+        "name": "reply",
+        "decisions_plus_one": 45
+      },
+      {
+        "file": "backend/app/services/customer_assistant.py",
+        "line": 267,
+        "name": "_safe_provider_answer",
+        "decisions_plus_one": 35
+      },
+      {
+        "file": "backend/app/services/cod_checkout.py",
+        "line": 71,
+        "name": "place_order",
+        "decisions_plus_one": 32
+      },
+      {
+        "file": "backend/app/services/refresh.py",
+        "line": 32,
+        "name": "refresh",
+        "decisions_plus_one": 29
+      },
+      {
+        "file": "backend/app/services/customer_assistant.py",
+        "line": 634,
+        "name": "_find_products",
+        "decisions_plus_one": 27
+      },
+      {
+        "file": "backend/app/services/inventory_adjustments.py",
+        "line": 72,
+        "name": "adjust",
+        "decisions_plus_one": 26
+      },
+      {
+        "file": "backend/app/services/order_management.py",
+        "line": 316,
+        "name": "expire_due_pending_orders",
+        "decisions_plus_one": 24
+      },
+      {
+        "file": "backend/app/services/auth_audit.py",
+        "line": 32,
+        "name": "classify_client",
+        "decisions_plus_one": 23
+      },
+      {
+        "file": "backend/app/security/tokens.py",
+        "line": 161,
+        "name": "decode_access_token",
+        "decisions_plus_one": 23
+      },
+      {
+        "file": "backend/app/services/inventory_reservations.py",
+        "line": 102,
+        "name": "reserve",
+        "decisions_plus_one": 21
+      },
+      {
+        "file": "backend/app/services/staff_administration.py",
+        "line": 297,
+        "name": "set_staff_active",
+        "decisions_plus_one": 21
+      }
+    ],
+    "unused_import_candidates": [
+      {
+        "file": "backend/app/services/inventory_reservations.py",
+        "line": 11,
+        "name": "datetime"
+      },
+      {
+        "file": "backend/app/services/inventory_reporting.py",
+        "line": 5,
+        "name": "Decimal"
+      },
+      {
+        "file": "backend/app/services/customer_cart.py",
+        "line": 10,
+        "name": "CartItem"
+      },
+      {
+        "file": "backend/app/services/inventory_adjustments.py",
+        "line": 14,
+        "name": "AppError"
+      }
+    ]
+  },
+  "complexity_method": "AST branch count plus one per function, nested functions excluded from parent counts; includes conditionals and logical expressions; Python includes assert/comprehensions; not equivalent to formal cognitive complexity or cross-language comparison. Static reachability cannot prove exports used at runtime. Unused TypeScript diagnostic scan limited by missing dependencies.",
+  "remaining": [
+    "full backend regression",
+    "React runtime request-count and permissions verification",
+    "full TypeScript and build",
+    "live PostgreSQL and browser acceptance",
+    "further hotspot decomposition and cross-feature resource consolidation"
+  ],
+  "production_decision": "NO-GO"
+}

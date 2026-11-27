@@ -1,0 +1,15 @@
+# Re-enable legacy static UI behind the same gateway WITHOUT altering db, API or media volumes.
+# Run with: docker compose --env-file deploy/local/.env -f deploy/local/compose.yaml -f deploy/local/compose.rollback.yaml up -d --build frontend gateway
+services:
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deploy/local/Dockerfile.frontend-legacy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/index.html"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+  gateway:
+    volumes:
+      - ./nginx.rollback-gateway.conf:/etc/nginx/conf.d/default.conf:ro

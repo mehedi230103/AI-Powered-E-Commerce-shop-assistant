@@ -1,0 +1,263 @@
+{
+  "phase": "S09",
+  "baseline": "S08",
+  "status": "PARTIAL",
+  "production_decision": "NO_GO",
+  "environment": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "python": "3.13.5",
+    "docker_available": false,
+    "postgresql_tools_available": false,
+    "psycopg_available": false
+  },
+  "npm_lockfile_attempt": {
+    "status": "BLOCKED",
+    "detail": "npm install --package-lock-only timed out; npm debug log recorded EAI_AGAIN for registry.npmjs.org package metadata; lockfile absent; pins unchanged."
+  },
+  "frontend_tests": {
+    "passed": 305,
+    "failed": 0
+  },
+  "acceptance_runner_tests": {
+    "passed": 30,
+    "failed": 0
+  },
+  "scoped_typescript": {
+    "passed": true,
+    "modules": 25
+  },
+  "runtime_http_statuses": {
+    "root": 200,
+    "liveness": 200,
+    "not_found": 404,
+    "openapi": 200
+  },
+  "stages": {
+    "source": {
+      "schema": "eshop-n15-readiness-v1",
+      "stage": "source",
+      "checks": [
+        {
+          "check": "Next.js dependency-free regression",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "Legacy frontend regression",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "Legacy PHP regression",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "FastAPI focused regression",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "Original-source and route audit",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "Nginx candidate and rollback grammar",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        },
+        {
+          "check": "N15 acceptance runner unit tests",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        }
+      ],
+      "passed": 7,
+      "failed": 0,
+      "blocked": 0,
+      "automated_checks_passed": true,
+      "production_decision": "NO_GO",
+      "not_automated": [
+        "Disposable PostgreSQL business-write E2E",
+        "Cross-account and concurrency checks",
+        "Browser accessibility and SmartStock visual parity",
+        "Actual rollback rehearsal",
+        "HTTPS, backups, secrets, SMTP and monitoring review",
+        "Human release approval"
+      ],
+      "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+    },
+    "runtime": {
+      "schema": "eshop-n15-readiness-v1",
+      "stage": "runtime",
+      "checks": [
+        {
+          "check": "FastAPI loopback HTTP smoke",
+          "status": "PASS",
+          "detail": "Command exited successfully.",
+          "exit_code": 0
+        }
+      ],
+      "passed": 1,
+      "failed": 0,
+      "blocked": 0,
+      "automated_checks_passed": true,
+      "production_decision": "NO_GO",
+      "not_automated": [
+        "Disposable PostgreSQL business-write E2E",
+        "Cross-account and concurrency checks",
+        "Browser accessibility and SmartStock visual parity",
+        "Actual rollback rehearsal",
+        "HTTPS, backups, secrets, SMTP and monitoring review",
+        "Human release approval"
+      ],
+      "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+    },
+    "dependencies": {
+      "schema": "eshop-n15-readiness-v1",
+      "stage": "dependencies",
+      "checks": [
+        {
+          "check": "npm registry connectivity",
+          "status": "FAIL",
+          "detail": "Command returned nonzero; inspect console locally (logs not stored).",
+          "exit_code": 1
+        },
+        {
+          "check": "Resolved lockfile consistency",
+          "status": "BLOCKED",
+          "detail": "Missing reviewed package-lock.json. Generate online and commit it; do not fabricate one."
+        }
+      ],
+      "passed": 0,
+      "failed": 1,
+      "blocked": 1,
+      "automated_checks_passed": false,
+      "production_decision": "NO_GO",
+      "not_automated": [
+        "Disposable PostgreSQL business-write E2E",
+        "Cross-account and concurrency checks",
+        "Browser accessibility and SmartStock visual parity",
+        "Actual rollback rehearsal",
+        "HTTPS, backups, secrets, SMTP and monitoring review",
+        "Human release approval"
+      ],
+      "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+    },
+    "build": {
+      "schema": "eshop-n15-readiness-v1",
+      "stage": "build",
+      "checks": [
+        {
+          "check": "Resolved lockfile consistency",
+          "status": "BLOCKED",
+          "detail": "Missing reviewed package-lock.json. Generate online and commit it; do not fabricate one."
+        },
+        {
+          "check": "npm ci",
+          "status": "BLOCKED",
+          "detail": "Requires a reviewed lockfile and successful npm ci."
+        },
+        {
+          "check": "ESLint",
+          "status": "BLOCKED",
+          "detail": "Requires a reviewed lockfile and successful npm ci."
+        },
+        {
+          "check": "TypeScript semantic typecheck",
+          "status": "BLOCKED",
+          "detail": "Requires a reviewed lockfile and successful npm ci."
+        },
+        {
+          "check": "Next.js production build",
+          "status": "BLOCKED",
+          "detail": "Requires a reviewed lockfile and successful npm ci."
+        }
+      ],
+      "passed": 0,
+      "failed": 0,
+      "blocked": 5,
+      "automated_checks_passed": false,
+      "production_decision": "NO_GO",
+      "not_automated": [
+        "Disposable PostgreSQL business-write E2E",
+        "Cross-account and concurrency checks",
+        "Browser accessibility and SmartStock visual parity",
+        "Actual rollback rehearsal",
+        "HTTPS, backups, secrets, SMTP and monitoring review",
+        "Human release approval"
+      ],
+      "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+    },
+    "integration": {
+      "schema": "eshop-n15-readiness-v1",
+      "stage": "integration",
+      "checks": [
+        {
+          "check": "PostgreSQL integration",
+          "status": "BLOCKED",
+          "detail": "Requires explicit confirmation and a disposable PostgreSQL test-named database URL without query options."
+        }
+      ],
+      "passed": 0,
+      "failed": 0,
+      "blocked": 1,
+      "automated_checks_passed": false,
+      "production_decision": "NO_GO",
+      "not_automated": [
+        "Disposable PostgreSQL business-write E2E",
+        "Cross-account and concurrency checks",
+        "Browser accessibility and SmartStock visual parity",
+        "Actual rollback rehearsal",
+        "HTTPS, backups, secrets, SMTP and monitoring review",
+        "Human release approval"
+      ],
+      "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+    },
+    "stack": {
+      "schema": "eshop-n15-readiness-v1",
+      "stage": "stack",
+      "checks": [
+        {
+          "check": "Docker Compose config",
+          "status": "BLOCKED",
+          "detail": "Missing private deploy/mvp/.env; do not use .env.example for deployment."
+        },
+        {
+          "check": "Read-only gateway smoke",
+          "status": "BLOCKED",
+          "detail": "No configured disposable stack available."
+        }
+      ],
+      "passed": 0,
+      "failed": 0,
+      "blocked": 2,
+      "automated_checks_passed": false,
+      "production_decision": "NO_GO",
+      "not_automated": [
+        "Disposable PostgreSQL business-write E2E",
+        "Cross-account and concurrency checks",
+        "Browser accessibility and SmartStock visual parity",
+        "Actual rollback rehearsal",
+        "HTTPS, backups, secrets, SMTP and monitoring review",
+        "Human release approval"
+      ],
+      "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+    }
+  },
+  "not_reexecuted": [
+    "Complete backend non-integration suite (S08 evidence: 1404 passed; application source unchanged)",
+    "Browser/WCAG",
+    "Dependency audit",
+    "Rollback rehearsal"
+  ]
+}

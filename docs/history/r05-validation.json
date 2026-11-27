@@ -1,0 +1,38 @@
+{
+  "phase": "R05",
+  "baseline": "R04",
+  "frontend_application_physical_lines_before": 11899,
+  "frontend_application_physical_lines_after": 9880,
+  "backend_application_physical_lines_unchanged": 18514,
+  "active_application_physical_lines_before": 30413,
+  "active_application_physical_lines_after": 28394,
+  "css_lines_before": 5197,
+  "css_lines_after": 3186,
+  "base_css_bytes_before": 71941,
+  "base_css_bytes_after": 25450,
+  "retired_css_rules_removed": 423,
+  "duplicate_css_rules_removed": 2,
+  "audited_absent_class_witnesses": 247,
+  "unused_exports_removed": [
+    "MigrationPage",
+    "safeId"
+  ],
+  "shared_button_migrations": 2,
+  "retained_rule_tree_identical_after_audited_removals": true,
+  "frontend_tests_passed": 323,
+  "frontend_tests_failed": 0,
+  "scoped_strict_typescript_passed": true,
+  "source_gates_passed": 7,
+  "source_gates_failed": 0,
+  "modified_existing_files": 11,
+  "new_files": 3,
+  "unchanged_existing_files": 556,
+  "total_files": 570,
+  "limitations": [
+    "Static source review only: no browser visual comparison, full semantic application check or production build",
+    "Dynamic class families, mixed/functional selectors and potentially necessary shared styles retained",
+    "Physical line counts include blank lines and comments; no measured speed improvement",
+    "Backend application unchanged; full backend regression not rerun"
+  ],
+  "production_decision": "NO_GO"
+}

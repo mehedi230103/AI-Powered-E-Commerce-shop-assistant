@@ -1,0 +1,93 @@
+{
+  "phase": "R02",
+  "baseline": "R01",
+  "frontend_tests": {
+    "passed": 316,
+    "failed": 0,
+    "new": 7
+  },
+  "scoped_strict_typescript": "PASS",
+  "source_gates": {
+    "schema": "eshop-n15-readiness-v1",
+    "stage": "source",
+    "checks": [
+      {
+        "check": "Next.js dependency-free regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy frontend regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Legacy PHP regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "FastAPI focused regression",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Original-source and route audit",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "Nginx candidate and rollback grammar",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      },
+      {
+        "check": "N15 acceptance runner unit tests",
+        "status": "PASS",
+        "detail": "Command exited successfully.",
+        "exit_code": 0
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "blocked": 0,
+    "automated_checks_passed": true,
+    "production_decision": "NO_GO",
+    "not_automated": [
+      "Disposable PostgreSQL business-write E2E",
+      "Cross-account and concurrency checks",
+      "Browser accessibility and SmartStock visual parity",
+      "Actual rollback rehearsal",
+      "HTTPS, backups, secrets, SMTP and monitoring review",
+      "Human release approval"
+    ],
+    "note": "Even passing source/build/stack checks alone NEVER certify production readiness."
+  },
+  "source_gates_note": "Executed before final decimal-string guard refinement; full frontend suite and scoped strict TypeScript rerun afterward.",
+  "application_files_changed": 6,
+  "affected_application_physical_lines_before": 779,
+  "affected_application_physical_lines_after": 831,
+  "explicit_any_aliases_removed": 5,
+  "remaining_aliases": [
+    "auth/session-core.ts",
+    "manager/manager-session.ts"
+  ],
+  "test_fixture_changes": [
+    "categories-tables.test.mjs",
+    "manager-catalog-contract.test.mjs",
+    "manager-inventory-contract.test.mjs"
+  ],
+  "intentional_behavior_changes": "Reject malformed and missing required fields, invalid pagination metadata, mismatched requested IDs and uncorrelated inventory write responses. Preserve nullable SKU.",
+  "not_verified": [
+    "Full Next.js semantic typecheck/lint/build",
+    "Live PostgreSQL and browser acceptance",
+    "Complete backend regression rerun (backend unchanged)"
+  ],
+  "release": "NO_GO"
+}

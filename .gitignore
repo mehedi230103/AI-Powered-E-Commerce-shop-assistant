@@ -1,0 +1,34 @@
+.env
+.env.local
+.env.*.local
+*.log
+.vscode/
+.idea/
+node_modules/
+vendor/
+Thumbs.db
+.DS_Store
+
+# Python / FastAPI backend
+backend/.env
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/.ruff_cache/
+backend/.mypy_cache/
+backend/.coverage
+backend/htmlcov/
+*.py[cod]
+
+# Generated private image media; never commit uploaded content
+backend/media-store/
+
+# Demo deployment and acceptance artifacts
+deploy/local/.env
+deploy/local/.env.*.local
+reports/mvp11/*.log
+reports/mvp11/*.json
+
+# TypeScript incremental cache
+*.tsbuildinfo
